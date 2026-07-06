@@ -1,0 +1,129 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/Button.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+
+import heroPattern from "../assets/home/desktop/bg-pattern-hero-home.svg";
+import heroPhone from "../assets/home/desktop/image-hero-phone.png";
+
+import webDesignLarge from "../assets/home/desktop/image-web-design-large.jpg";
+import webDesignTablet from "../assets/home/tablet/image-web-design.jpg";
+import webDesignMobile from "../assets/home/mobile/image-web-design.jpg";
+import appDesignDesktop from "../assets/home/desktop/image-app-design.jpg";
+import appDesignTablet from "../assets/home/tablet/image-app-design.jpg";
+import appDesignMobile from "../assets/home/mobile/image-app-design.jpg";
+import graphicDesignDesktop from "../assets/home/desktop/image-graphic-design.jpg";
+import graphicDesignTablet from "../assets/home/tablet/image-graphic-design.jpg";
+import graphicDesignMobile from "../assets/home/mobile/image-graphic-design.jpg";
+
+import illustrationPassionate from "../assets/home/desktop/illustration-passionate.svg";
+import illustrationResourceful from "../assets/home/desktop/illustration-resourceful.svg";
+import illustrationFriendly from "../assets/home/desktop/illustration-friendly.svg";
+import patternThreeCircles from "../assets/shared/desktop/bg-pattern-three-circles.svg";
+import patternSmallCircle from "../assets/shared/desktop/bg-pattern-small-circle.svg";
+import patternTwoCircles from "../assets/shared/desktop/bg-pattern-two-circles.svg";
+
+const features = [
+  {
+    title: "Passionate",
+    body: "Each project starts with an in-depth brand research to ensure we only create products that serve a purpose. We merge art, design, and technology into exciting new solutions.",
+    illustration: illustrationPassionate,
+    pattern: patternThreeCircles,
+  },
+  {
+    title: "Resourceful",
+    body: "Everything that we do has a strategic purpose. We use an agile approach in all of our projects and value customer collaboration. It guarantees superior results that fulfill our clients’ needs.",
+    illustration: illustrationResourceful,
+    pattern: patternSmallCircle,
+  },
+  {
+    title: "Friendly",
+    body: "We are a group of enthusiastic folks who know how to put people first. Our success depends on our customers, and we strive to give them the best experience a company can provide.",
+    illustration: illustrationFriendly,
+    pattern: patternTwoCircles,
+  },
+];
+---
+
+<Layout title="Designo | Award-winning custom designs and digital branding">
+  <!-- Hero -->
+  <section
+    class="relative overflow-hidden bg-peach text-white md:mx-10 md:rounded-[15px] xl:mx-auto xl:max-w-[1111px]"
+  >
+    <img
+      src={heroPattern.src}
+      alt=""
+      class="pointer-events-none absolute -right-24 top-0 h-full w-auto max-w-none lg:right-0"
+    />
+    <div
+      class="relative flex flex-col items-center px-6 pt-20 text-center lg:h-[640px] lg:flex-row lg:justify-between lg:px-24 lg:pt-0 lg:text-left"
+    >
+      <div class="max-w-[540px] lg:max-w-[445px]">
+        <h1
+          class="text-[32px] font-medium leading-9 md:text-5xl md:leading-12"
+        >
+          Award-winning custom designs and digital branding solutions
+        </h1>
+        <p class="mx-auto mt-4 max-w-md text-[15px] md:mt-8 md:text-base lg:mx-0">
+          With over 10 years in the industry, we are experienced in creating
+          fully responsive websites, app design, and engaging brand
+          experiences. Find out more about our services.
+        </p>
+        <Button href="/about" variant="light" class="mt-6 md:mt-10">
+          Learn More
+        </Button>
+      </div>
+      <img
+        src={heroPhone.src}
+        alt="Phone showing the Designo app"
+        class="relative -mb-20 mt-12 w-[284px] md:-mb-32 md:w-[284px] lg:absolute lg:-right-4 lg:top-1/2 lg:m-0 lg:w-[550px] lg:-translate-y-[45%]"
+      />
+    </div>
+  </section>
+
+  <!-- Service cards -->
+  <section
+    aria-label="Our services"
+    class="mx-auto mt-28 grid max-w-[1111px] gap-6 px-6 md:px-10 lg:mt-40 lg:grid-cols-2 lg:grid-rows-[308px_308px] xl:px-0"
+  >
+    <ServiceCard
+      title="Web Design"
+      href="/services/web-design"
+      images={{
+        mobile: webDesignMobile,
+        tablet: webDesignTablet,
+        desktop: webDesignLarge,
+      }}
+      class="h-[250px] md:h-[200px] lg:row-span-2 lg:h-auto"
+    />
+    <ServiceCard
+      title="App Design"
+      href="/services/app-design"
+      images={{
+        mobile: appDesignMobile,
+        tablet: appDesignTablet,
+        desktop: appDesignDesktop,
+      }}
+      class="h-[250px] md:h-[200px] lg:h-auto"
+    />
+    <ServiceCard
+      title="Graphic Design"
+      href="/services/graphic-design"
+      images={{
+        mobile: graphicDesignMobile,
+        tablet: graphicDesignTablet,
+        desktop: graphicDesignDesktop,
+      }}
+      class="h-[250px] md:h-[200px] lg:h-auto"
+    />
+  </section>
+
+  <!-- Features -->
+  <section
+    aria-label="What makes us different"
+    class="mx-auto grid max-w-[1111px] gap-20 px-6 py-28 md:px-10 lg:grid-cols-3 lg:gap-8 lg:py-40 xl:px-0"
+  >
+    {features.map((feature) => <FeatureCard {...feature} />)}
+  </section>
+</Layout>

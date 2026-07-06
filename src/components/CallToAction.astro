@@ -1,0 +1,25 @@
+---
+import Button from "./Button.astro";
+import ctaPattern from "../assets/shared/desktop/bg-pattern-call-to-action.svg";
+---
+
+<section
+  aria-label="Get in touch"
+  class="relative z-10 -mb-56 md:-mb-48 xl:-mb-36 mx-auto w-full max-w-[1111px] px-6 md:px-10 xl:px-0"
+>
+  <div
+    class="flex flex-col items-center gap-8 overflow-hidden rounded-[15px] bg-peach bg-right bg-no-repeat px-6 py-16 text-center text-white xl:flex-row xl:justify-between xl:px-24 xl:py-18 xl:text-left"
+    style={`background-image: url(${ctaPattern.src});`}
+  >
+    <div class="max-w-[335px] md:max-w-[490px]">
+      <h2 class="text-[32px] font-medium leading-9 md:text-[40px] md:leading-10">
+        Let&rsquo;s talk about your project
+      </h2>
+      <p class="mt-4 text-[15px] md:mx-auto md:mt-6 md:max-w-md md:text-base xl:mx-0">
+        Ready to take it to the next level? Contact us today and find out how
+        our expertise can help your business grow.
+      </p>
+    </div>
+    <Button href="/contact" variant="light" class="shrink-0">Get in touch</Button>
+  </div>
+</section>

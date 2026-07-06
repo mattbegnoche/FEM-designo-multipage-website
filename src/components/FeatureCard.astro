@@ -1,0 +1,27 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  body: string;
+  illustration: ImageMetadata;
+  pattern: ImageMetadata;
+}
+
+const { title, body, illustration, pattern } = Astro.props;
+---
+
+<div
+  class="flex flex-col items-center gap-12 text-center md:flex-row md:gap-12 md:text-left lg:flex-col lg:text-center"
+>
+  <div class="relative h-[202px] w-[202px] shrink-0">
+    <img src={pattern.src} alt="" class="absolute inset-0 h-full w-full" />
+    <img src={illustration.src} alt="" class="relative h-full w-full" />
+  </div>
+  <div>
+    <h3 class="text-xl font-medium uppercase tracking-[5px] text-dark">
+      {title}
+    </h3>
+    <p class="mt-8 md:mt-4 lg:mt-8">{body}</p>
+  </div>
+</div>

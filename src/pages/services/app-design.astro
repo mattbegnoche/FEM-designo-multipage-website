@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+
+import introPattern from "../../assets/app-design/desktop/bg-pattern-intro-app.svg";
+import imageAirfilter from "../../assets/app-design/desktop/image-airfilter.jpg";
+import imageEyecam from "../../assets/app-design/desktop/image-eyecam.jpg";
+import imageFaceit from "../../assets/app-design/desktop/image-faceit.jpg";
+import imageTodo from "../../assets/app-design/desktop/image-todo.jpg";
+import imageLoopstudios from "../../assets/app-design/desktop/image-loopstudios.jpg";
+
+import webDesignDesktop from "../../assets/home/desktop/image-web-design-small.jpg";
+import webDesignMobile from "../../assets/home/mobile/image-web-design.jpg";
+import graphicDesignDesktop from "../../assets/home/desktop/image-graphic-design.jpg";
+import graphicDesignMobile from "../../assets/home/mobile/image-graphic-design.jpg";
+
+const projects = [
+  {
+    title: "Airfilter",
+    description: "Solving the problem of poor indoor air quality by filtering the air",
+    image: imageAirfilter,
+  },
+  {
+    title: "Eyecam",
+    description: "Product that lets you edit your favorite photos and videos at any time",
+    image: imageEyecam,
+  },
+  {
+    title: "Faceit",
+    description: "Get to meet your favorite internet superstar with the faceit app",
+    image: imageFaceit,
+  },
+  {
+    title: "Todo",
+    description: "A todo app that features cloud sync with light and dark mode",
+    image: imageTodo,
+  },
+  {
+    title: "Loopstudios",
+    description: "A VR experience app made for Loopstudios",
+    image: imageLoopstudios,
+  },
+];
+---
+
+<Layout title="Designo | App Design">
+  <PageIntro
+    title="App Design"
+    body="Our mobile designs bring intuitive digital solutions to your customers right at their fingertips."
+    pattern={introPattern}
+  />
+
+  <section
+    aria-label="App design projects"
+    class="mx-auto grid max-w-[1111px] gap-10 px-6 py-24 md:px-10 lg:grid-cols-3 lg:gap-8 lg:py-40 xl:px-0"
+  >
+    {projects.map((project) => <ProjectCard {...project} />)}
+  </section>
+
+  <section
+    aria-label="Other services"
+    class="mx-auto grid max-w-[1111px] gap-6 px-6 pb-28 md:px-10 lg:grid-cols-2 lg:gap-8 lg:pb-40 xl:px-0"
+  >
+    <ServiceCard
+      title="Web Design"
+      href="/services/web-design"
+      images={{ mobile: webDesignMobile, desktop: webDesignDesktop }}
+      class="h-[250px] md:h-[200px] lg:h-[308px]"
+    />
+    <ServiceCard
+      title="Graphic Design"
+      href="/services/graphic-design"
+      images={{ mobile: graphicDesignMobile, desktop: graphicDesignDesktop }}
+      class="h-[250px] md:h-[200px] lg:h-[308px]"
+    />
+  </section>
+</Layout>

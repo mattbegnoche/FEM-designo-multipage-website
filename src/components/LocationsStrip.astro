@@ -1,0 +1,39 @@
+---
+import Button from "./Button.astro";
+import bgCircle from "../assets/shared/desktop/bg-pattern-small-circle.svg";
+import illustrationCanada from "../assets/shared/desktop/illustration-canada.svg";
+import illustrationAustralia from "../assets/shared/desktop/illustration-australia.svg";
+import illustrationUk from "../assets/shared/desktop/illustration-united-kingdom.svg";
+
+const locations = [
+  { name: "Canada", illustration: illustrationCanada },
+  { name: "Australia", illustration: illustrationAustralia },
+  { name: "United Kingdom", illustration: illustrationUk },
+];
+---
+
+<section
+  aria-label="Our locations"
+  class="mx-auto grid max-w-[1111px] gap-12 px-6 py-28 md:px-10 lg:grid-cols-3 lg:gap-8 xl:px-0"
+>
+  {
+    locations.map((location) => (
+      <div class="flex flex-col items-center">
+        <div class="relative h-[202px] w-[202px]">
+          <img src={bgCircle.src} alt="" class="absolute inset-0 h-full w-full" />
+          <img
+            src={location.illustration.src}
+            alt=""
+            class="relative h-full w-full"
+          />
+        </div>
+        <h3 class="mt-12 text-xl font-medium uppercase tracking-[5px] text-dark">
+          {location.name}
+        </h3>
+        <Button href="/locations" variant="peach" class="mt-8">
+          See Location
+        </Button>
+      </div>
+    ))
+  }
+</section>

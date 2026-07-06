@@ -1,0 +1,144 @@
+---
+import heroPatternDesktop from "../assets/contact/desktop/bg-pattern-hero-desktop.svg";
+import heroPatternMobile from "../assets/contact/mobile/bg-pattern-hero-contact-mobile.svg";
+import iconError from "../assets/contact/desktop/icon-error.svg";
+
+const textFields = [
+  { name: "name", label: "Name", type: "text" },
+  { name: "email", label: "Email Address", type: "email" },
+  { name: "phone", label: "Phone", type: "tel" },
+] as const;
+---
+
+<section
+  class="relative overflow-hidden bg-peach text-white md:mx-10 md:rounded-[15px] xl:mx-auto xl:max-w-[1111px]"
+>
+  <picture class="pointer-events-none absolute inset-y-0 left-0" aria-hidden="true">
+    <source media="(min-width: 40rem)" srcset={heroPatternDesktop.src} />
+    <img
+      src={heroPatternMobile.src}
+      alt=""
+      class="h-full w-auto max-w-none opacity-75"
+    />
+  </picture>
+
+  <div
+    class="relative mx-auto grid max-w-[1111px] gap-12 px-6 py-18 text-center md:px-14 md:text-left lg:grid-cols-2 lg:items-center lg:gap-24 lg:px-24"
+  >
+    <div>
+      <h1 class="text-[32px] font-medium leading-9 md:text-5xl md:leading-12">
+        Contact Us
+      </h1>
+      <p class="mt-6 text-[15px] md:text-base">
+        Ready to take it to the next level? Let&rsquo;s talk about your project
+        or idea and find out how we can help your business grow. If you are
+        looking for unique digital experiences that&rsquo;s relatable to your
+        users, drop us a line.
+      </p>
+    </div>
+
+    <form id="contact-form" novalidate class="text-left">
+      <div class="flex flex-col gap-6">
+        {
+          textFields.map((field) => (
+            <div class="relative">
+              <label class="sr-only" for={field.name}>
+                {field.label}
+              </label>
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type}
+                placeholder={field.label}
+                class="w-full border-b border-white/50 bg-transparent px-4 pb-3 text-white caret-white placeholder:text-white/60 focus:border-white focus:outline-none"
+              />
+              <span
+                data-error-for={field.name}
+                class="absolute right-0 top-0 hidden items-center gap-2 pr-1 text-xs italic"
+              >
+                <span data-message></span>
+                <img src={iconError.src} alt="" class="h-5 w-5" />
+              </span>
+            </div>
+          ))
+        }
+        <div class="relative">
+          <label class="sr-only" for="message">Your Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="3"
+            placeholder="Your Message"
+            class="w-full resize-none border-b border-white/50 bg-transparent px-4 pb-3 text-white caret-white placeholder:text-white/60 focus:border-white focus:outline-none"
+          ></textarea>
+          <span
+            data-error-for="message"
+            class="absolute right-0 top-0 hidden items-center gap-2 pr-1 text-xs italic"
+          >
+            <span data-message></span>
+            <img src={iconError.src} alt="" class="h-5 w-5" />
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center md:text-right">
+        <button
+          type="submit"
+          class="inline-block rounded-lg bg-white px-12 py-4 text-[15px] font-medium uppercase tracking-[1px] text-dark transition-colors hover:bg-peach-light hover:text-white"
+        >
+          Submit
+        </button>
+      </div>
+      <p id="form-success" class="mt-4 hidden text-center md:text-right">
+        Thanks for your message! We&rsquo;ll be in touch soon.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const success = document.getElementById("form-success");
+
+  function setError(name: string, message: string | null) {
+    const error = form?.querySelector(`[data-error-for="${name}"]`);
+    const text = error?.querySelector("[data-message]");
+    if (!error || !text) return;
+    if (message) {
+      text.textContent = message;
+      error.classList.remove("hidden");
+      error.classList.add("flex");
+    } else {
+      error.classList.add("hidden");
+      error.classList.remove("flex");
+    }
+  }
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    const data = new FormData(form);
+    let valid = true;
+
+    for (const field of ["name", "email", "phone", "message"]) {
+      const value = String(data.get(field) ?? "").trim();
+      if (!value) {
+        setError(field, "Can’t be empty");
+        valid = false;
+      } else if (field === "email" && !/^\S+@\S+\.\S+$/.test(value)) {
+        setError(field, "Please use a valid email");
+        valid = false;
+      } else {
+        setError(field, null);
+      }
+    }
+
+    if (valid) {
+      form.reset();
+      success?.classList.remove("hidden");
+    } else {
+      success?.classList.add("hidden");
+    }
+  });
+</script>

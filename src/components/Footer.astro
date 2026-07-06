@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import { navItems } from "../data/navigation";
+import logoLight from "../assets/shared/desktop/logo-light.png";
+import iconFacebook from "../assets/shared/desktop/icon-facebook.svg";
+import iconYoutube from "../assets/shared/desktop/icon-youtube.svg";
+import iconTwitter from "../assets/shared/desktop/icon-twitter.svg";
+import iconPinterest from "../assets/shared/desktop/icon-pinterest.svg";
+import iconInstagram from "../assets/shared/desktop/icon-instagram.svg";
+
+interface Props {
+  hasCta?: boolean;
+}
+
+const { hasCta = true } = Astro.props;
+
+const socialLinks = [
+  { label: "Facebook", href: "https://facebook.com", icon: iconFacebook },
+  { label: "YouTube", href: "https://youtube.com", icon: iconYoutube },
+  { label: "Twitter", href: "https://twitter.com", icon: iconTwitter },
+  { label: "Pinterest", href: "https://pinterest.com", icon: iconPinterest },
+  { label: "Instagram", href: "https://instagram.com", icon: iconInstagram },
+];
+---
+
+<footer
+  class:list={["bg-dark pb-16", hasCta ? "pt-72 md:pt-64 xl:pt-52" : "pt-16 md:pt-20"]}
+>
+  <div class="mx-auto max-w-[1111px] px-6 text-center md:px-10 md:text-left xl:px-0">
+    <div
+      class="flex flex-col items-center gap-10 border-b border-white/10 pb-10 md:flex-row md:justify-between md:pb-8"
+    >
+      <a href="/">
+        <Image src={logoLight} alt="Designo — home" class="h-7 w-auto" />
+      </a>
+      <nav aria-label="Footer">
+        <ul class="flex flex-col gap-8 md:flex-row md:gap-10">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm uppercase tracking-[2px] text-white hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-10 grid gap-10 text-[15px] text-white/50 md:mt-8 md:grid-cols-3 md:gap-8">
+      <div>
+        <p class="font-bold">Designo Central Office</p>
+        <p>3886 Wellington Street<br />Toronto, Ontario M9C 3J5</p>
+      </div>
+      <div>
+        <p class="font-bold">Contact Us (Central Office)</p>
+        <p>P : +1 253-863-8967<br />M : contact@designo.co</p>
+      </div>
+      <div class="flex items-end justify-center gap-4 md:justify-end">
+        {
+          socialLinks.map((social) => (
+            <a
+              href={social.href}
+              aria-label={`Designo on ${social.label}`}
+              class="transition-opacity hover:opacity-60"
+            >
+              <img src={social.icon.src} alt="" class="h-6 w-6" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>

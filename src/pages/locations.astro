@@ -1,0 +1,94 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+import mapCanada from "../assets/locations/desktop/image-map-canada.png";
+import mapAustralia from "../assets/locations/desktop/image-map-australia.png";
+import mapUk from "../assets/locations/desktop/image-map-united-kingdom.png";
+import patternTwoCircles from "../assets/shared/desktop/bg-pattern-two-circles.svg";
+
+const locations = [
+  {
+    name: "Canada",
+    office: "Designo Central Office",
+    address: ["3886 Wellington Street", "Toronto, Ontario M9C 3J5"],
+    phone: "+1 253-863-8967",
+    email: "contact@designo.co",
+    map: mapCanada,
+    reverse: false,
+  },
+  {
+    name: "Australia",
+    office: "Designo AU Office",
+    address: ["19 Balonne Street", "New South Wales 2443"],
+    phone: "(02) 6720 9092",
+    email: "contact@designo.au",
+    map: mapAustralia,
+    reverse: true,
+  },
+  {
+    name: "United Kingdom",
+    office: "Designo UK Office",
+    address: ["13 Colorado Way", "Rhyd-y-fro SA8 9GA"],
+    phone: "+44 1235 548796",
+    email: "contact@designo.co.uk",
+    map: mapUk,
+    reverse: false,
+  },
+];
+---
+
+<Layout title="Designo | Our Locations">
+  <div class="mx-auto flex max-w-[1111px] flex-col gap-10 md:gap-8 md:px-10 md:py-8 lg:gap-8 lg:py-16 xl:px-0">
+    {
+      locations.map((location) => (
+        <section
+          aria-label={location.name}
+          class="grid md:gap-8 lg:grid-cols-[730px_1fr]"
+        >
+          <img
+            src={location.map.src}
+            width={location.map.width}
+            height={location.map.height}
+            alt={`Map showing the Designo ${location.name} office`}
+            class:list={[
+              "h-80 w-full object-cover md:rounded-[15px] lg:h-full lg:w-[350px]",
+              location.reverse ? "lg:order-first" : "lg:order-last",
+            ]}
+          />
+          <div class="relative mt-0 overflow-hidden bg-peach-pale px-6 py-20 text-center md:rounded-[15px] md:px-16 md:text-left lg:px-24 lg:py-22">
+            <img
+              src={patternTwoCircles.src}
+              alt=""
+              class="pointer-events-none absolute bottom-0 left-0 max-w-none"
+            />
+            <div class="relative">
+              <h2 class="text-[32px] font-medium leading-9 text-peach md:text-[40px] md:leading-10">
+                {location.name}
+              </h2>
+              <div class="mt-6 grid gap-6 text-[15px] md:mt-6 md:grid-cols-2 md:gap-8 md:text-base">
+                <div>
+                  <p class="font-bold">{location.office}</p>
+                  <p>
+                    {location.address[0]}
+                    <br />
+                    {location.address[1]}
+                  </p>
+                </div>
+                <div>
+                  <p class="font-bold">Contact</p>
+                  <p>
+                    P : {location.phone}
+                    <br />
+                    M : {location.email}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="pb-28 lg:pb-40"></div>
+</Layout>
