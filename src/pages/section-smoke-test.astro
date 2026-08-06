@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+---
+
+<Layout title="Section smoke test" showCta={false}>
+  <Section
+    class="bg-peach text-white"
+    innerClass="md:rounded-[15px] overflow-hidden"
+    containerClass="py-20 text-center"
+  >
+    <h1>Section smoke test</h1>
+  </Section>
+  <Section as="article" id="plain">
+    <p>Plain variant</p>
+  </Section>
+</Layout>
